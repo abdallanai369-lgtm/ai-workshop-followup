@@ -32,7 +32,10 @@ def main():
     print("=" * 50)
     values = {}
     for key, label, sample in FIELDS:
-        raw = input(f"{label} [{sample}]: ").strip()
+        try:
+            raw = input(f"{label} [{sample}]: ").strip()
+        except EOFError:
+            raw = ''
         values[key] = raw or sample
     print("\n----- الرسالة الجاهزة -----\n")
     print(generate(values))
